@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vesele božične praznike!</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    color: white;
+    background: radial-gradient(circle at top, #174b52, #071b25 75%);
+}
+
+.card {
+    position: relative;
+    width: min(90%, 520px);
+    padding: 40px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    box-shadow: 0 0 45px rgba(255,215,100,0.15);
+    backdrop-filter: blur(8px);
+    z-index: 2;
+}
+
+h1 {
+    color: #ffe6a3;
+    font-size: 2.5rem;
+    text-shadow: 0 0 15px #ffd36b;
+}
+
+.tree {
+    font-size: 115px;
+    margin: 10px 0;
+    animation: sway 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #ffdf80);
+}
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+}
+
+button {
+    margin-top: 20px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #e5b957;
+    color: #24352e;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ffe39a;
+    box-shadow: 0 0 20px #ffdb75;
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+    color: #ffe6a3;
+    font-size: 1.3rem;
+    animation: appear 1s ease;
+}
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+.lights {
+    font-size: 25px;
+    letter-spacing: 12px;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #fff; }
+    to { text-shadow: 0 0 20px #ffcf52; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="lights">✨ 🔴 🟡 🟢 ✨</div>
+
+    <div class="tree">🎄</div>
+
+    <h1>Vesele božične praznike!</h1>
+
+    <p>
+        Naj božični čas prinese toplino,
+        srečo, ljubezen in veliko lepih trenutkov.
+        <br>
+        Naj novo leto zasije z novimi priložnostmi!
+    </p>
+
+    <button onclick="showMessage()">
+        🎁 Odpri presenečenje
+    </button>
+
+    <div id="message">
+        ❤️ Želim ti čudovite praznike in srečno novo leto! ❤️
+    </div>
+
+    <p style="font-size: 14px; color: #c9d9d5;">
+        ✨ S toplimi željami ✨
+    </p>
+</div>
+
+<script>
+// Ustvarjanje animiranih snežink
+for (let i = 0; i < 45; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snowflake";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 18) + "px";
+    snow.style.animationDuration = (4 + Math.random() * 7) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(snow);
+}
+
+// Interaktivno božično presenečenje
+function showMessage() {
+    const message = document.getElementById("message");
+    message.style.display = "block";
+}
+</script>
+
+</body>
+</html>
